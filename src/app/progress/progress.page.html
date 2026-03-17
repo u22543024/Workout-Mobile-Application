@@ -1,0 +1,42 @@
+<ion-content>
+  <ion-header>
+    <ion-toolbar>
+      <ion-title>Progress</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <ion-card *ngIf="completedWorkouts.length > 0; else noWorkouts">
+    <ion-card-content>
+      <ion-list>
+        <ion-item *ngFor="let workout of completedWorkouts">
+          <ion-label>
+            <h2>{{ workout.name }}</h2>
+            <p style="color: green; font-weight: bold;">{{ workout.status }}</p>
+          </ion-label>
+        </ion-item>
+      </ion-list>
+    </ion-card-content>
+    <ion-card-content>
+      <ion-button expand="block" (click)="resetProgress()">RESET PROGRESS</ion-button>
+      &nbsp;
+      <ion-button expand="block" routerLink="/login">GO BACK TO HOME</ion-button>
+      &nbsp;
+      <ion-button expand="block" routerLink="/workout-programs">VIEW WORKOUTS</ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <ng-template #noWorkouts>
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>No Completed Workouts</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <p style="text-align: center; color: gray;">You haven't completed any workouts yet.</p>
+        &nbsp;
+        <ion-button expand="block" routerLink="/login">GO BACK TO HOME</ion-button>
+        &nbsp;
+        <ion-button expand="block" routerLink="/workout-programs">VIEW WORKOUTS</ion-button>
+      </ion-card-content>
+    </ion-card>
+  </ng-template>
+</ion-content>

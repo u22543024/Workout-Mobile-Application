@@ -1,0 +1,31 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>{{ workout?.Name }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-card *ngIf="workout">
+    <ion-card-header>
+      <ion-card-title>{{ workout.Name }}</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <p><strong>Description:</strong> {{ workout.Description }}</p>
+      <p><strong>Exercises:</strong> {{ workout.Exercise }}</p>
+      <p><strong>Duration:</strong> {{ workout.Duration }}</p>
+      <p><strong>Equipment:</strong> {{ workout.Equipment }}</p>
+      &nbsp;
+      <ion-button expand="block" [disabled]="isCompleted" (click)="completeWorkout()">
+        MARK AS COMPLETED
+      </ion-button>
+      
+    </ion-card-content>
+
+    <ion-card-content>
+      <ion-button expand="block" routerLink="/login">GO BACK TO HOME</ion-button>
+      &nbsp;
+      <ion-button expand="block" routerLink="/progress">VIEW PROGRESS</ion-button>
+    </ion-card-content>
+  </ion-card>
+</ion-content>
+
